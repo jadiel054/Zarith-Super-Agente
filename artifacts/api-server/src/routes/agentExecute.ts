@@ -19,30 +19,30 @@ function synthesize(body: Record<string, unknown>) {
   const previous = String(body.previous_steps || body.mission_context || "");
   const taskId = body.task_id ? String(body.task_id) : null;
 
-  return [
-    `# Síntese Zarith — ${title}`,
-    taskId ? `task_id: ${taskId}` : "",
+  const lines = [
+    "# Sintese Zarith — " + title,
+    taskId ? "task_id: " + taskId : "",
     "",
     "## Resumo executivo",
-    `Missão "${title}" consolidada a partir do histórico dos agentes.`,
+    'Missao "' + title + '" consolidada a partir do historico dos agentes.',
     "",
     "## Material recebido",
-    previous.slice(0, 6000) || input.slice(0, 6000) || "(sem histórico)",
+    previous.slice(0, 6000) || input.slice(0, 6000) || "(sem historico)",
     "",
     "## O que foi feito",
     "- Planejamento (Morpheus) consumido",
-    "- Execução / gate (Plutão) refletido no histórico",
-    "- Síntese final gerada pela Zarith",
+    "- Execucao / gate (Plutao) refletido no historico",
+    "- Sintese final gerada pela Zarith",
     "",
-    "## Onde parou / próximos passos",
+    "## Onde parou / proximos passos",
     "1. Revisar auditoria no Aegis / Telegram",
-    "2. Abrir follow-up se houver pendências no histórico",
-    "3. Manter write-gate para qualquer mutação futura",
+    "2. Abrir follow-up se houver pendencias no historico",
+    "3. Manter write-gate para qualquer mutacao futura",
     "",
-    `_Zarith /api/agent/execute · ${new Date().toISOString()}_",
-  ]
-    .filter(Boolean)
-    .join("\n");
+    "_Zarith /api/agent/execute · " + new Date().toISOString() + "_",
+  ];
+
+  return lines.filter(Boolean).join("\n");
 }
 
 /**
@@ -74,7 +74,7 @@ router.post("/agent/execute", async (req: Request, res: Response) => {
         success: true,
         agent: "Zarith",
         command,
-        output: "Planejamento é papel do Morpheus. Zarith sintetiza no fim.",
+        output: "Planejamento e papel do Morpheus. Zarith sintetiza no fim.",
       });
     }
 
@@ -83,17 +83,18 @@ router.post("/agent/execute", async (req: Request, res: Response) => {
         success: true,
         agent: "Zarith",
         command,
-        output: "Execução é papel do Plutão. Zarith não aplica write.",
+        output: "Execucao e papel do Plutao. Zarith nao aplica write.",
       });
     }
 
     return res.status(400).json({
       success: false,
-      error: `Unsupported command: ${command}`,
+      error: "Unsupported command: " + command,
       supported: ["synthesize_real", "plan_real_mission", "execute_real"],
     });
-  } catch (err: any) {
-    return res.status(500).json({ success: false, error: err.message || "Internal error" });
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : "Internal error";
+    return res.status(500).json({ success: false, error: message });
   }
 });
 
