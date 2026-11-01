@@ -7,6 +7,7 @@ import dashboardRouter from "./dashboard";
 import authRouter from "./auth";
 import settingsRouter from "./settings";
 import voiceRouter from "./voice";
+import agentExecuteRouter from "./agentExecute";
 
 const router: IRouter = Router();
 
@@ -18,5 +19,6 @@ router.use(chatStreamRouter);
 router.use("/dashboard", dashboardRouter);
 router.use("/settings", settingsRouter);
 router.use("/voice", voiceRouter);
+router.use(agentExecuteRouter);
 
 export default router;
